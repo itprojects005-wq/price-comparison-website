@@ -1,0 +1,367 @@
+// Product Data with Images, Prices, and Features
+const products = [
+    {
+        id: 1,
+        name: "Sony WH-1000XM4 Wireless Headphones",
+        category: "electronics",
+        description: "Industry-leading noise cancellation with exceptional sound quality",
+        image: "🎧",
+        features: ["30hr battery", "Touch controls", "Voice assistant", "Quick charge"],
+        rating: 4.8,
+        reviews: 1247,
+        prices: [
+            { merchant: "Amazon", price: 348.00, originalPrice: 399.00, link: "#" },
+            { merchant: "Best Buy", price: 349.99, originalPrice: 399.00, link: "#" },
+            { merchant: "Walmart", price: 329.99, originalPrice: 399.00, link: "#" }
+        ]
+    },
+    {
+        id: 2,
+        name: "Apple MacBook Air M2",
+        category: "electronics",
+        description: "Powerful laptop with M2 chip and Retina display",
+        image: "💻",
+        features: ["M2 Chip", "13.6 Retina", "18hr battery", "8GB RAM"],
+        rating: 4.9,
+        reviews: 892,
+        prices: [
+            { merchant: "Apple", price: 1099.00, originalPrice: 1199.00, link: "#" },
+            { merchant: "Amazon", price: 1049.99, originalPrice: 1199.00, link: "#" },
+            { merchant: "Best Buy", price: 1099.00, originalPrice: 1199.00, link: "#" }
+        ]
+    },
+    {
+        id: 3,
+        name: "Nike Air Max 270",
+        category: "clothing",
+        description: "Comfortable lifestyle shoes with Max Air cushioning",
+        image: "👟",
+        features: ["Air cushioning", "Breathable", "Lightweight", "Various colors"],
+        rating: 4.5,
+        reviews: 567,
+        prices: [
+            { merchant: "Nike", price: 129.99, originalPrice: 150.00, link: "#" },
+            { merchant: "Amazon", price: 119.99, originalPrice: 150.00, link: "#" },
+            { merchant: "Foot Locker", price: 124.99, originalPrice: 150.00, link: "#" }
+        ]
+    },
+    {
+        id: 4,
+        name: "Instant Pot Pro 8QT",
+        category: "home",
+        description: "8-in-1 pressure cooker with smart cooking programs",
+        image: "🍲",
+        features: ["8-in-1", "Sterilizer", "Cake maker", "Easy clean"],
+        rating: 4.6,
+        reviews: 2341,
+        prices: [
+            { merchant: "Amazon", price: 129.95, originalPrice: 159.00, link: "#" },
+            { merchant: "Walmart", price: 139.00, originalPrice: 159.00, link: "#" },
+            { merchant: "Target", price: 134.99, originalPrice: 159.00, link: "#" }
+        ]
+    },
+    {
+        id: 5,
+        name: "Samsung 55\" 4K Smart TV",
+        category: "electronics",
+        description: "Crystal UHD 4K smart television with streaming apps",
+        image: "📺",
+        features: ["4K UHD", "Smart TV", "HDR", "Game Mode"],
+        rating: 4.7,
+        reviews: 1789,
+        prices: [
+            { merchant: "Best Buy", price: 449.99, originalPrice: 599.00, link: "#" },
+            { merchant: "Amazon", price: 439.00, originalPrice: 599.00, link: "#" },
+            { merchant: "Walmart", price: 459.99, originalPrice: 599.00, link: "#" }
+        ]
+    },
+    {
+        id: 6,
+        name: "Adidas Ultraboost 21",
+        category: "clothing",
+        description: "Running shoes with responsive cushioning",
+        image: "🏃",
+        features: ["Boost midsole", "Primeknit", "Continental rubber", "Lightweight"],
+        rating: 4.4,
+        reviews: 892,
+        prices: [
+            { merchant: "Adidas", price: 159.99, originalPrice: 180.00, link: "#" },
+            { merchant: "Amazon", price: 149.99, originalPrice: 180.00, link: "#" },
+            { merchant: "Dick's", price: 154.99, originalPrice: 180.00, link: "#" }
+        ]
+    }
+];
+
+// AI Agent Responses
+const aiResponses = {
+    greetings: [
+        "Hello! I'm your shopping assistant. How can I help you find the best deals today?",
+        "Hi there! Ready to find some amazing deals? What are you looking for?",
+        "Welcome! I'm here to help you compare prices and find the best products. What's on your shopping list?"
+    ],
+    help: [
+        "I can help you compare prices, find alternatives, and track price history. Just tell me what you're looking for!",
+        "I specialize in finding the best deals and comparing product features. What product category interests you?",
+        "Let me help you save money! I can search across multiple stores and show you price comparisons."
+    ],
+    categories: {
+        electronics: "For electronics, I recommend checking current deals on Amazon, Best Buy, and Walmart. Popular items include headphones, laptops, and smartphones.",
+        clothing: "For clothing, look for seasonal sales and check multiple retailers. Nike, Adidas, and Amazon often have great deals.",
+        home: "Home appliances often go on sale during holiday weekends. Amazon, Walmart, and Target have competitive pricing.",
+        sports: "Sports equipment can be found at specialized retailers and general stores. Check for bundle deals and seasonal discounts."
+    }
+};
+
+// Initialize the website
+document.addEventListener('DOMContentLoaded', function() {
+    displayProducts(products);
+    initializeChat();
+});
+
+// Display products in the grid
+function displayProducts(productsToShow) {
+    const productGrid = document.getElementById('productGrid');
+    productGrid.innerHTML = '';
+
+    productsToShow.forEach(product => {
+        const bestPrice = Math.min(...product.prices.map(p => p.price));
+        const bestMerchant = product.prices.find(p => p.price === bestPrice).merchant;
+        
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+            ${product.prices.some(p => p.price === bestPrice) ? `<div class="product-badge best-price">Best Price</div>` : ''}
+            <div class="product-image">
+                ${product.image}
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">${product.name}</h3>
+                <p class="product-description">${product.description}</p>
+                
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <span>${product.rating}</span>
+                    <span>(${product.reviews} reviews)</span>
+                </div>
+                
+                <div class="product-features">
+                    ${product.features.map(feature => `
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>${feature}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="price-section">
+                    <span class="current-price">$${bestPrice.toFixed(2)}</span>
+                    <span class="original-price">$${product.prices[0].originalPrice.toFixed(2)}</span>
+                    <div class="price-savings">Save $${(product.prices[0].originalPrice - bestPrice).toFixed(2)}</div>
+                </div>
+                
+                <div class="merchants">
+                    ${product.prices.map(price => `
+                        <span class="merchant ${price.merchant === bestMerchant ? 'best' : ''}">
+                            ${price.merchant}: $${price.price.toFixed(2)}
+                        </span>
+                    `).join('')}
+                </div>
+                
+                <button class="btn-primary" onclick="viewProduct(${product.id})">
+                    <i class="fas fa-shopping-cart"></i>
+                    Compare Prices
+                </button>
+            </div>
+        `;
+        productGrid.appendChild(productCard);
+    });
+}
+
+// Filter products by category
+function filterCategory(category) {
+    const filteredProducts = products.filter(product => 
+        product.category === category
+    );
+    displayProducts(filteredProducts);
+    
+    // Update active category
+    document.querySelectorAll('.category-card').forEach(card => {
+        card.style.borderColor = 'transparent';
+    });
+    event.currentTarget.style.borderColor = 'var(--primary)';
+}
+
+// Search products
+function searchProducts() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    if (searchTerm.length > 2) {
+        const filtered = products.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm) ||
+            product.features.some(feature => feature.toLowerCase().includes(searchTerm))
+        );
+        displayProducts(filtered);
+    } else if (searchTerm.length === 0) {
+        displayProducts(products);
+    }
+}
+
+// Sort products
+function sortProducts() {
+    const sortValue = document.getElementById('sortSelect').value;
+    const sortedProducts = [...products];
+    
+    switch(sortValue) {
+        case 'price-low':
+            sortedProducts.sort((a, b) => {
+                const aMin = Math.min(...a.prices.map(p => p.price));
+                const bMin = Math.min(...b.prices.map(p => p.price));
+                return aMin - bMin;
+            });
+            break;
+        case 'price-high':
+            sortedProducts.sort((a, b) => {
+                const aMin = Math.min(...a.prices.map(p => p.price));
+                const bMin = Math.min(...b.prices.map(p => p.price));
+                return bMin - aMin;
+            });
+            break;
+        case 'rating':
+            sortedProducts.sort((a, b) => b.rating - a.rating);
+            break;
+        case 'savings':
+            sortedProducts.sort((a, b) => {
+                const aSavings = a.prices[0].originalPrice - Math.min(...a.prices.map(p => p.price));
+                const bSavings = b.prices[0].originalPrice - Math.min(...b.prices.map(p => p.price));
+                return bSavings - aSavings;
+            });
+            break;
+    }
+    
+    displayProducts(sortedProducts);
+}
+
+// View product details
+function viewProduct(productId) {
+    const product = products.find(p => p.id === productId);
+    if (product) {
+        alert(`Opening detailed comparison for: ${product.name}\nBest price: $${Math.min(...product.prices.map(p => p.price)).toFixed(2)}`);
+        // In a real app, this would open a detailed product page
+    }
+}
+
+// Theme toggle
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    
+    // Save theme preference
+    localStorage.setItem('theme', newTheme);
+}
+
+// Chat functionality
+let chatHistory = [];
+
+function initializeChat() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+    
+    // Add initial greeting
+    addChatMessage(aiResponses.greetings[0], 'ai');
+}
+
+function openChat() {
+    document.getElementById('chatBot').classList.add('active');
+}
+
+function closeChat() {
+    document.getElementById('chatBot').classList.remove('active');
+}
+
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (message) {
+        addChatMessage(message, 'user');
+        input.value = '';
+        
+        // Simulate AI response
+        setTimeout(() => {
+            const response = generateAIResponse(message);
+            addChatMessage(response, 'ai');
+        }, 1000);
+    }
+}
+
+function addChatMessage(message, sender) {
+    const chatMessages = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+    
+    messageDiv.innerHTML = `
+        <div class="message-avatar">
+            <i class="fas fa-${sender === 'ai' ? 'robot' : 'user'}"></i>
+        </div>
+        <div class="message-content">
+            <strong>${sender === 'ai' ? 'Shopping Assistant' : 'You'}:</strong> ${message}
+        </div>
+    `;
+    
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
+    // Add to history
+    chatHistory.push({ sender, message });
+}
+
+function generateAIResponse(userMessage) {
+    const lowerMessage = userMessage.toLowerCase();
+    
+    if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+        return aiResponses.greetings[Math.floor(Math.random() * aiResponses.greetings.length)];
+    }
+    
+    if (lowerMessage.includes('help')) {
+        return aiResponses.help[Math.floor(Math.random() * aiResponses.help.length)];
+    }
+    
+    if (lowerMessage.includes('electronic')) {
+        return aiResponses.categories.electronics;
+    }
+    
+    if (lowerMessage.includes('cloth')) {
+        return aiResponses.categories.clothing;
+    }
+    
+    if (lowerMessage.includes('home') || lowerMessage.includes('kitchen')) {
+        return aiResponses.categories.home;
+    }
+    
+    if (lowerMessage.includes('sport')) {
+        return aiResponses.categories.sports;
+    }
+    
+    if (lowerMessage.includes('price') || lowerMessage.includes('deal')) {
+        return "I can help you find the best prices! Try searching for a specific product or browse by category to see current deals and price comparisons.";
+    }
+    
+    return "I understand you're looking for shopping advice. Could you be more specific about what product or category you're interested in? I can help you compare prices and features!";
+}
+
+// Allow pressing Enter to send chat messages
+document.getElementById('chatInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
+});
+
+// Allow pressing Enter to search
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        searchProducts();
+    }
+});

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PricePulse - Smart Shopping Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>PricePulse</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#deals" class="nav-link">Hot Deals</a>
+                <a href="#agent" class="nav-link">AI Agent</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="toggleTheme()">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Compare Prices, <span class="highlight">Save Money</span></h1>
+            <p>Find the best deals across multiple retailers with real-time price tracking and AI-powered recommendations</p>
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products, brands, or categories...">
+                    <button class="btn-primary" onclick="searchProducts()">Search</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Products</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Stores</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">$2M+</span>
+                    <span class="stat-label">Saved</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterCategory('electronics')">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Electronics</h3>
+                    <p>Phones, Laptops, TVs & More</p>
+                    <span class="product-count">1,234 products</span>
+                </div>
+                
+                <div class="category-card" onclick="filterCategory('clothing')">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Clothing</h3>
+                    <p>Fashion for Everyone</p>
+                    <span class="product-count">3,456 products</span>
+                </div>
+                
+                <div class="category-card" onclick="filterCategory('home')">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home & Kitchen</h3>
+                    <p>Appliances & Decor</p>
+                    <span class="product-count">2,189 products</span>
+                </div>
+                
+                <div class="category-card" onclick="filterCategory('sports')">
+                    <div class="category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Sports & Fitness</h3>
+                    <p>Equipment & Gear</p>
+                    <span class="product-count">876 products</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="deals" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Today's Best Deals</h2>
+                <div class="sort-options">
+                    <select id="sortSelect" onchange="sortProducts()">
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Best Rating</option>
+                        <option value="savings">Highest Savings</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Agent Section -->
+    <section id="agent" class="agent-section">
+        <div class="container">
+            <h2>AI Shopping Assistant</h2>
+            <div class="agent-container">
+                <div class="agent-info">
+                    <div class="agent-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Need Help Finding the Best Deal?</h3>
+                    <p>Our AI agent can help you compare features, find alternatives, and get the best price for any product.</p>
+                    <div class="agent-features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <span>Instant Price Comparisons</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Price History Tracking</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Smart Recommendations</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="openChat()">
+                        <i class="fas fa-comments"></i>
+                        Start Chat with AI Agent
+                    </button>
+                </div>
+                <div class="agent-demo">
+                    <div class="chat-preview">
+                        <div class="chat-message ai-message">
+                            <strong>AI Agent:</strong> Hi! I can help you find the best deals. What product are you looking for?
+                        </div>
+                        <div class="chat-message user-message">
+                            <strong>You:</strong> I need a gaming laptop under $1000
+                        </div>
+                        <div class="chat-message ai-message">
+                            <strong>AI Agent:</strong> Great! I found 3 excellent options with prices from $899. Let me compare their features...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Bot Interface (Hidden by default) -->
+    <div id="chatBot" class="chat-bot">
+        <div class="chat-header">
+            <h4><i class="fas fa-robot"></i> Shopping Assistant</h4>
+            <button class="close-chat" onclick="closeChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <strong>Shopping Assistant:</strong> Hello! I'm here to help you find the best deals and compare products. What are you looking for today?
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask about products, prices, or recommendations...">
+            <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PricePulse</h3>
+                    <p>Your smart shopping companion for finding the best deals and saving money.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#deals">Hot Deals</a>
+                    <a href="#agent">AI Assistant</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PricePulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
